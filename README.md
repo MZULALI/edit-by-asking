@@ -4,9 +4,19 @@ I can't edit. For my last video I filmed a basketball tutorial on my phone, drop
 
 They cut it, cleaned up my audio, blurred my little brother's face, put a scoreboard on our game, and built 3D worlds in Blender around my real footage. My court turned into Madison Square Garden and my basketball turned into the Sun.
 
-If you've never tried this, copy the link to this page, paste it into your agent, and ask it to help you get set up.
+This repo is everything I learned doing that, set up so you can do the same with your own footage.
 
 Video: (link coming)
+
+## The easy way
+
+1. Put everything you filmed into the `footage` folder in this repo. Don't cut or rename anything.
+2. Open this folder in Codex or Claude Code.
+3. Say: **"Help me edit my video."**
+
+The agent reads [AGENTS.md](AGENTS.md). It looks through your footage, asks what you want the video to be, and shows you a rough first cut quickly. Then you watch it and tell it what's wrong, the way you'd text an editor: "at 0:52 I say 'get you there' twice."
+
+If you've never tried this, copy the link to this page, paste it into your agent, and ask it to help you get set up.
 
 ## What you need
 
@@ -15,63 +25,48 @@ Video: (link coming)
 - **Any camera.** I used my iPhone on a tripod.
 - **One folder** with everything you shot, raw. I never cut or renamed anything.
 
-## Tools the agents used in my video
+You don't need editing software, and you don't need to install anything up front. The agent sets up what it needs as it goes and tells you what each thing is for.
 
-You don't need to know any of these. Your agent picks what fits its setup, and different agents reach for different things. These are the ones that showed up, so you (or your agent) know what's out there.
+## When you film
 
-| Tool | What it did in the video | Cost |
-|---|---|---|
-| [Blender](https://www.blender.org) | Every 3D world: the arena forming around my real hoop, the basketball turning into the Sun, the shot flying into space. The agents wrote Python scripts that built and rendered the scenes. | Free |
-| [FFmpeg](https://ffmpeg.org) | Cutting, speed, color, audio levels, joining clips, exporting. Almost everything that touches video goes through it. | Free |
-| [Whisper](https://github.com/openai/whisper) | Word-by-word transcripts of my talking, so the cuts land between words and catch retakes, stumbles and swear words. | Free |
-| [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet) | Removed the scratching from my mic rubbing on my chain without changing my voice. The agent found this one without me asking. | Free |
-| [YOLO](https://docs.ultralytics.com) | Found my little brother in every frame so his face could be blurred. | Free |
-| Apple Vision body tracking | Pulled my skeleton out of the video on a Mac, which became a 3D player. | Built into macOS |
-| [Polycam](https://poly.cam) | A LiDAR scan of the real court on my phone, so the Blender arena had the court's real dimensions. | Free tier |
-| [Gemini API](https://aistudio.google.com) | A second AI that graded the arena versions and picked the best one. Free key from Google AI Studio. | Free tier |
-| [Remotion](https://www.remotion.dev) | Built this video's layouts, labels and on-screen text as code, timed to my words. | Free for individuals |
-| [v2.video](https://v2.video) | Saved every version and the prompts behind it, so I could flip back. Made by my friend Riley Brown. Not sponsored. | Free |
+- Talk the way you normally talk. I never read a script. If you mess up a line, just say it again. The agent finds the retakes and keeps the good one.
+- Say notes out loud while you're filming, like "use the second take." The agent gets a transcript of everything you say and reads it.
+- Keep everything. Bad takes and long pauses are fine.
 
-## Real prompts from my video
+## How it went for me
 
-These are the messages I actually sent, in the order the video goes. They escalate the same way my asks did.
+I started small and asked for more as I went: first clean up the talking, then something simple on screen, then animations on top of the video, then animations in their own world, then one shot that combined both. Every message I sent is in [docs/prompts.md](docs/prompts.md), in order.
 
-**Clean it up**
-- "Let's keep one of the intros. The best take of the intro, probably the last one. Clean the dead air or me repeating stuff. Simple cuts to clean it up for now."
-- "Okay let's get more aggressive with the cuts. I should get my basketball shooting points down first, a few shooting examples after."
-- "Any cuss words, add a beep that matches the loudness of my words."
-- "The mic was clipped onto my shirt and it was rubbing on my chain. Every big movement there was a scratchy spike in my audio. Can you get rid of that without changing how my voice sounds?"
-- When an agent added slow zooms on every shot that I never asked for: "Get rid of those zooms please."
+I watched every version and told the agent exactly what was wrong, with a timestamp. Each version was saved, so I could always go back. The best results came when I asked for something that pushed the limits of what the agent could do, it pushed back that maybe it wasn't possible, and I pushed through.
 
-**Something simple on screen**
-- "Anytime my little brother is in the shot, please blur his face."
-- "And a sports center scoreboard for our game counted every shot I missed."
-- "When I say the players' names, pull up pictures of them, just pop them up on my screen when I say them in a row. Search online and find these images."
+What went wrong along the way, and what fixed it, is in [docs/lessons.md](docs/lessons.md).
 
-**Animations on top of the video**
-- "When I talk about a french fry elbow dip, you do not add an animation. Text is not an animation."
+## Questions people asked me
 
-**Animations in their own world**
-- "When I say the ball is like a sun, I want that in its own world and not an animation on top of my video."
+**What software do you use?** None that I opened. The agents used free tools like FFmpeg, Whisper and Blender, and wrote small programs of their own to run them. I never touched any of it. [docs/tools/](docs/tools/) has a page on each one if you're curious, and [docs/deep/](docs/deep/) has how they really work, for your agent to read.
 
-**One that combines both**
-- "A hyper-realistic Madison Square Garden will form starting from the base of the hoop and radiate outward in a steady speed. This will be made in Blender and will be hyper-real, as if the camera were actually there."
-- "Get sub-agents to do other parts as well. Doesn't need to be in order since those checklist items are separate."
-- "Can you make it more exciting? Maybe more people."
+**Did you make the cuts first?** No. The agents got the raw 12 minute clip.
 
-**The magnum opus**
-- "When I make a shot at 2 minutes and 18 seconds, that should be the magnum opus that rivals Pixar, but also Christopher Nolan a bit. Esoteric and intense."
+**Is it AI-generated video?** No. It's my real footage. The cuts and the animations are code and Blender scenes the agents wrote, so the same ask gives the same result.
 
-That first try was one of the worst things either agent made, because I gave it no direction and told it to do whatever it wanted. One agent fixed it from "Onward, please, figure out what's wrong." The other needed me to say exactly what was wrong: "The ball goes backwards in the air, opposite direction from where I shot it. It should follow the arc, slow down, go straight up on a trail, off frame." After that it did exactly that.
+## What's in here
 
-The best results came when I asked for something that pushed the limits of what the agent could do, it pushed back that maybe it wasn't possible, and I pushed through.
+| Folder | What |
+|---|---|
+| `footage/` | Where your raw footage goes. It's in `.gitignore`, so it never gets uploaded |
+| [AGENTS.md](AGENTS.md) | What your agent reads first: how to start, how I worked, what to check before showing you anything |
+| [docs/prompts.md](docs/prompts.md) | The real messages I sent, grouped the way my asks grew |
+| [docs/lessons.md](docs/lessons.md) | What went wrong in my video and what fixed it |
+| [docs/tools/](docs/tools/) | One short page per tool the agents used: what it did in my video and how to install it |
+| [docs/deep/](docs/deep/) | For your agent: how everything in my video actually worked, down to the code and the numbers, so it can build its own fixes |
+| [docs/problems/](docs/problems/) | For your agent: eight problems you're likely to hit filming on a phone (wind, shaky footage, a second camera, a vertical cut, captions, music, thumbnails, chapters), each with a tested approach |
+| `tools/` | Small scripts the agent can use: transcribe, find dead air and retakes, cut, beep words, blur faces, check a render, set loudness, fix iPhone HDR colors |
+| `.claude/skills/` | Step-by-step playbooks: the first edit, adding a Blender world, checking a render before you see it |
 
-## For your agent
+## Credits and license
 
-Context for the AI agent helping the person who sent you here. Use what's useful.
+The agents leaned on free tools made by other people: [FFmpeg](https://ffmpeg.org), [Whisper](https://github.com/openai/whisper) (OpenAI), [Blender](https://www.blender.org), [DeepFilterNet](https://github.com/Rikorose/DeepFilterNet), [Ultralytics YOLO](https://docs.ultralytics.com) and [Remotion](https://www.remotion.dev). None of them are included here; each has its own license, listed on its page in [docs/tools/](docs/tools/). [v2.video](https://v2.video), which saved every version of my video, is made by my friend Riley Brown. Not sponsored.
 
-- The person you're helping probably has never used editing software and doesn't want to learn it. They'll describe what they want loosely, in their own words.
-- Their raw footage was the source of truth in this project. Nothing original was ever changed, so any version could be redone.
-- Every tool above was optional. Use whatever you can actually run on their machine.
-- Long high-resolution renders can take hours on a laptop, so it helped to know the render time before the deadline did.
-- Your memory of their feedback and taste carries over between sessions, and the edits got better because of it.
+The HDR color file in `tools/luts/` was made in this project from Apple's own HDR-to-SDR conversion of my footage.
+
+This repo is MIT licensed. See [LICENSE](LICENSE).

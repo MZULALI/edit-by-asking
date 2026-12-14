@@ -1,0 +1,18 @@
+# your footage, working files and renders never get committed
+footage/*
+!footage/README.md
+work/
+renders/
+
+# keys and secrets
+.env
+.env.*
+*.key
+
+# models, caches, environments
+*.pt
+__pycache__/
+*.pyc
+.venv*/
+node_modules/
+.DS_Store
